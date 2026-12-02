@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## 0.9.0 (2026-12-02)
+
+First public pre-release. The module passes static VBA checks, CRLF/ASCII byte verification, and automated release audits; its text helpers were tested outside Outlook, and it has not yet been executed live in Outlook on Windows.
+
+### Added
+- `CONFIG` block at the top of the module for export folder, category menu, and formatting options.
+- First-run export folder prompt stored per Windows user via `SaveSetting` (`SetExportFolder` changes it) with recursive folder creation.
+- Git-repository safety guard: refuses any export folder located inside a `.git` directory or worktree.
+- Stable 8-character CRC-32 suffix computed from `PR_INTERNET_MESSAGE_ID` (fallback `EntryID`) to prevent filename collisions and skip already-exported mails (`OVERWRITE_EXISTING = False` by default).
+- Built-in `OMD_SelfTest` covering CRC-32, JSON/YAML escaping, filename sanitization, Windows-reserved folder guards, category splitting, reply-prefix stripping, quoted-history trimming, and UTF-8 without BOM round-trip (including empty input).
+- End-of-run summary counters (saved, already exported, non-mail skipped, failed) plus `_errors.log` diagnostics.
+- Repository release files: `README.md`, `LICENSE` (`MIT`), `SECURITY.md`, `CITATION.cff`, `.gitignore`, `.gitattributes` (`*.bas -text`), and a synthetic example under `examples/`.
+
+### Technical Highlights & Fixes
+- Every YAML front-matter value is emitted as a JSON string literal or array so colons, quotes, `#`, or line breaks never break YAML parsing.
+- Year and quarter tags use `y2026` and `2026-Q1` so Obsidian does not drop purely numeric tags.
+- Reply/forward prefixes (`RE:`, `AW:`, `FW:`, `FWD:`, `WG:`) are stripped only at the start of the subject, preserving internal colons (`Software: update`).
+- Quoted-history trimming checks for genuine Outlook reply blocks (`From:`/`Von:` followed within 4 lines by `Sent:`/`Gesendet:`/`Date:`/`Datum:`, or `-----Original Message-----`) and preserves pure forwards.
+- UTF-8 output is written without a byte order mark (BOM): `ADODB.Stream` switches to binary mode at position `0`, then skips the 3-byte BOM. Reading an empty file returns an empty text.
+- Inline-attachment filtering guards filenames without a file extension dot, and `SafeFolderName` guards Windows-reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`).
+- Source module is pure ASCII with CRLF line endings for reliable GitHub raw download and Outlook VBA import.
+
+## 0.8.0 (2026, private test phase)
+
+Internal test versions, used privately and not published. They set up the basic workflow that 0.9.0 rewrites:
+- the selected mails saved as Markdown with a YAML header, sorted by a numbered category menu;
+- thread links for Obsidian, and empty `summary` and `action_items` fields;
+- a sub-folder per category, a list of attachments, and Outlook categories as tags;
+- year and quarter tags.

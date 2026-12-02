@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Outlook to Markdown in your workflow or research tooling, please cite it using the metadata below."
+title: "Outlook to Markdown"
+type: software
+version: "0.9.0"
+date-released: "2026-12-02"
+license: "MIT"
+authors:
+  - alias: "sw-83"
+abstract: "A self-contained, read-only VBA macro for classic Outlook on Windows that exports selected emails into UTF-8 Markdown notes with YAML front matter and Obsidian thread links."
+keywords:
+  - outlook
+  - vba
+  - markdown
+  - obsidian
+  - email-export
+repository-code: "https://github.com/sw-83/Outlook_Markdown.macro"
