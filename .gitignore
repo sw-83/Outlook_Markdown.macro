@@ -1,0 +1,13 @@
+# Exported or saved mail never belongs in this repository
+*.msg
+*.eml
+*.pst
+*.ost
+_errors.log
+Outlook_Markdown/
+
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+desktop.ini

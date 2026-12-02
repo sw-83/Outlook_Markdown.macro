@@ -1,0 +1,8 @@
+# Text files are stored with LF line endings.
+* text=auto
+*.md text eol=lf
+
+# VBA modules are stored byte for byte with Windows line endings (CRLF).
+# The VBA editor imports LF-only files wrongly, and GitHub's "Download raw file"
+# serves the stored bytes, so git must not convert this file.
+*.bas -text linguist-language=VBA
