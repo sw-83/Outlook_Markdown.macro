@@ -1,7 +1,7 @@
 # Security & Privacy Policy
 
 ## Scope
-`Outlook_Markdown.macro` runs locally inside classic Outlook for Windows and reads user email content to write local Markdown files. It makes no network calls and stores no credentials.
+`haparchida-outlook-markdown` runs locally inside classic Outlook for Windows and reads user email content to write local Markdown files. It makes no network calls and stores no credentials.
 
 ## Reporting a Vulnerability or Privacy Issue
 If you discover a security bug, unintended data exposure, or unsafe file-handling behavior:

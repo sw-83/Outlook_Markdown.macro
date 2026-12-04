@@ -18,7 +18,7 @@ A lightweight, self-contained VBA macro for **classic Outlook on Windows** that 
 ## Package Structure
 
 ```text
-Outlook_Markdown.macro/
+haparchida-outlook-markdown/
 ├── src/
 │   └── OutlookToMarkdown.bas          # Pure-ASCII, CRLF VBA module (import into Outlook)
 ├── examples/
